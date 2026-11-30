@@ -20,6 +20,9 @@ const CampingWedding = lazy(() => import("./pages/CampingWedding"));
 const ForestWedding = lazy(() => import("./pages/ForestWedding"));
 const DIYWedding = lazy(() => import("./pages/DIYWedding"));
 const Elopements = lazy(() => import("./pages/Elopements"));
+const WeddingCostAlberta = lazy(() => import("./pages/WeddingCostAlberta"));
+const WeddingCatering = lazy(() => import("./pages/WeddingCatering"));
+const CampingWeddingPackingList = lazy(() => import("./pages/CampingWeddingPackingList"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Booking2026 = lazy(() => import("./pages/Booking2026"));
@@ -104,6 +107,9 @@ const App = () => {
             <Route path="/forest-wedding-venue-edmonton" element={<ForestWedding />} />
             <Route path="/diy-wedding-venue-alberta" element={<DIYWedding />} />
             <Route path="/elopements" element={<Elopements />} />
+            <Route path="/wedding-cost-alberta" element={<WeddingCostAlberta />} />
+            <Route path="/wedding-catering-lac-ste-anne-county" element={<WeddingCatering />} />
+            <Route path="/what-to-bring-camping-wedding" element={<CampingWeddingPackingList />} />
             <Route path="/enchanted-wedding" element={<Navigate to="/" replace />} />
             <Route path="/enchanted" element={<Navigate to="/" replace />} />
             <Route path="/enchated" element={<Navigate to="/" replace />} />

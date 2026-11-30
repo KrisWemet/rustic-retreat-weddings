@@ -8,9 +8,38 @@ import PageTransition from "@/components/PageTransition";
 import ScrollReveal from "@/components/ScrollReveal";
 import SEO from "@/components/SEO";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import GuideFaq, { type GuideFaqItem } from "@/components/GuideFaq";
 import { Tent, Flame, Caravan, Moon, Users, MapPin } from "lucide-react";
 
 import heroImage from "@/assets/gallery/Images/extras-firepit-night.webp";
+
+const faqs: GuideFaqItem[] = [
+  {
+    question: "Which wedding venues near Edmonton let guests camp overnight?",
+    answer:
+      "Rustic Retreat, about an hour northwest of Edmonton near Lac La Nonne, includes overnight camping for up to 60 guests with every package. Guests set up tents and RVs in the main camping area and stay for the whole wedding weekend, and the couple gets the newlywed cabin.",
+  },
+  {
+    question: "Does camping cost extra?",
+    answer:
+      "No. Camping for up to 60 guests is included, with no per-tent or nightly fees. Every package includes space for 8 RVs, and up to 15 fit on site; RVs beyond the included 8 carry an overage fee that's set out in your contract.",
+  },
+  {
+    question: "Are there RV hookups?",
+    answer:
+      "No. It's boondocking: there are no electrical hookups or water connections at the campsites, so RVs need to be self-contained. Generators, including onboard RV generators, have to be off by 10pm.",
+  },
+  {
+    question: "Can guests have campfires?",
+    answer:
+      "Yes, in the designated fire pits. A stocked firewood shed comes with every booking. No fires are allowed during a fire ban or fire advisory.",
+  },
+  {
+    question: "What should camping guests bring?",
+    answer:
+      "A tent with a rain fly, a sleeping bag warm enough for a cold night, layers for after sunset, bug spray, a headlamp and a refillable water bottle. Our camping wedding packing list covers the rest, including what to leave at home.",
+  },
+];
 
 const CampingWedding = () => {
   return (
@@ -147,14 +176,16 @@ const CampingWedding = () => {
                   <Link to="/packages">
                     <Button size="lg" className="rounded-full">See Packages & Pricing</Button>
                   </Link>
-                  <Link to="/faqs">
-                    <Button size="lg" variant="outline" className="rounded-full">Camping FAQs</Button>
+                  <Link to="/what-to-bring-camping-wedding">
+                    <Button size="lg" variant="outline" className="rounded-full">What to Bring</Button>
                   </Link>
                 </div>
               </ScrollReveal>
             </div>
           </div>
         </section>
+
+        <GuideFaq title="Camping Wedding Questions" faqs={faqs} />
 
         <section className="section bg-primary text-primary-foreground">
           <div className="container mx-auto px-4 text-center">
