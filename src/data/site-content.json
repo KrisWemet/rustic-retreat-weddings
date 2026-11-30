@@ -40,11 +40,11 @@
         "name": "The Full 5-Day Experience",
         "shortName": "5-Day",
         "subtitle": "The complete experience",
-        "duration": "Thursday through Monday",
+        "duration": "Thursday through Monday, or Friday through Tuesday",
         "price": "7,500",
-        "description": "5-day celebration (Thursday to Monday) with more time for guests.",
-        "previewDescription": "Five days on the property, Thursday to Monday, with the cabin, camping, the décor collection and time for more than one event.",
-        "timelineTitle": "The Timeline:",
+        "description": "5-day celebration (Thursday to Monday, or Friday to Tuesday) with more time for guests.",
+        "previewDescription": "Five days on the property, Thursday to Monday or Friday to Tuesday, with the cabin, camping, the décor collection and time for more than one event.",
+        "timelineTitle": "The Timeline (with a Thursday start):",
         "timeline": [
           {
             "day": "Thursday:",
