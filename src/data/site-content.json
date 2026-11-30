@@ -33,8 +33,7 @@
   },
   "packages": {
     "seasons": {
-      "2027": { "weekendsLeft": 4, "months": "June to September" },
-      "2028": { "months": "June to September", "status": "2028 is already almost half booked." }
+      "2027": { "weekendsLeft": 4, "months": "June to September" }
     },
     "packages": [
       {
@@ -43,7 +42,6 @@
         "subtitle": "The complete experience",
         "duration": "Thursday through Monday",
         "price": "7,500",
-        "price2028": "8,500",
         "description": "5-day celebration (Thursday to Monday) with more time for guests.",
         "previewDescription": "Five days on the property, Thursday to Monday, with the cabin, camping, the décor collection and time for more than one event.",
         "timelineTitle": "The Timeline:",
@@ -85,7 +83,6 @@
         "subtitle": "Weekend wedding",
         "duration": "Friday through Sunday",
         "price": "6,500",
-        "price2028": "7,500",
         "description": "3-day Friday-to-Sunday wedding weekend with exclusive access.",
         "previewDescription": "Friday to Sunday, with the ceremony and reception areas, the cabin, the décor collection and room for camping guests.",
         "timelineTitle": "The Timeline:",
@@ -152,8 +149,7 @@
           "Yard games, play structures & all property amenities",
           "Property guidance and support"
         ],
-        "priceRange": "$6,500 to $7,500*",
-        "priceRange2028": "$7,500 to $8,500*"
+        "priceRange": "$6,500 to $7,500*"
       }
     }
   },

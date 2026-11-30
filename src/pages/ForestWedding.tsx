@@ -19,7 +19,7 @@ const packages = content.packages.packages;
 const threeDay = packages.find((pkg) => pkg.shortName === "3-Day") ?? packages[packages.length - 1];
 const fiveDay = packages.find((pkg) => pkg.shortName === "5-Day") ?? packages[0];
 
-// e.g. "$X for 2027 or $Y for 2028", built from site-content.json so prices never drift.
+// e.g. "$X for 2027", built from site-content.json so prices never drift.
 const priceLine = (pkg: (typeof packages)[number]) =>
   SEASONS.map((season) => `$${priceFor(pkg, season)} for ${season}`).join(" or ");
 

@@ -8,13 +8,13 @@ export type FAQEntry = {
 // Bump this whenever an FAQ question or answer changes. It shows on the FAQs page,
 // goes into its schema as dateModified, and should match the "Last updated" lines in
 // public/faqs.txt and public/prerender/faqs.html.
-export const FAQS_LAST_UPDATED = "2026-11-22";
+export const FAQS_LAST_UPDATED = "2026-11-30";
 
 export const FAQS: FAQEntry[] = [
     {
       category: "Packages & Pricing",
       question: "How much does a wedding at Rustic Retreat cost?",
-      answer: "Our pricing is all-in:\n\n2027 season:\n- 3-Day Weekend: $6,500\n- 5-Day Experience: $7,500 (our most popular)\n\n2028 season:\n- 3-Day Weekend: $7,500\n- 5-Day Experience: $8,500 (our most popular)\n\nEvery package includes exclusive use of the whole 65-acre property, the newlywed cabin, overnight camping for up to 60 guests, ceremony and reception seating for 80, the wash house, the bridal suite, the full décor collection, a stocked firewood shed and the sound system. Prices are in CAD, and GST is extra.\n\nThere are no per-plate catering minimums, mandatory vendors, corkage fees, nightly camping charges or surprise line items. Because you bring your own caterer, bar and vendors, couples often host a whole multi-day celebration here for less than one evening costs at many traditional venues.\n\nPayment plans are available, and a down payment holds your date."
+      answer: "Our pricing is all-in:\n\n2027 season:\n- 3-Day Weekend: $6,500\n- 5-Day Experience: $7,500 (our most popular)\n\nEvery package includes exclusive use of the whole 65-acre property, the newlywed cabin, overnight camping for up to 60 guests, ceremony and reception seating for 80, the wash house, the bridal suite, the full décor collection, a stocked firewood shed and the sound system. Prices are in CAD, and GST is extra.\n\nThere are no per-plate catering minimums, mandatory vendors, corkage fees, nightly camping charges or surprise line items. Because you bring your own caterer, bar and vendors, couples often host a whole multi-day celebration here for less than one evening costs at many traditional venues.\n\nPayment plans are available, and a down payment holds your date."
     },
     {
       category: "Guest Accommodations",
