@@ -21,6 +21,9 @@ const BreadcrumbSchema = () => {
     '/forest-wedding-venue-edmonton': 'Forest Weddings',
     '/diy-wedding-venue-alberta': 'DIY Weddings',
     '/elopements': 'Elopements & Small Weddings',
+    '/wedding-cost-alberta': 'Wedding Costs in Alberta',
+    '/wedding-catering-lac-ste-anne-county': 'Wedding Catering',
+    '/what-to-bring-camping-wedding': 'What to Bring to a Camping Wedding',
     '/privacy': 'Privacy Policy',
   };
 

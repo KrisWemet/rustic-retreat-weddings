@@ -13,7 +13,7 @@ const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* About */}
           <div>
             <div className="flex items-center gap-2 mb-4">
@@ -90,6 +90,28 @@ const Footer = () => {
                 >
                   Rules & Guidelines
                 </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Planning Guides */}
+          <div>
+            <h4 className="font-semibold mb-4">Planning Guides</h4>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link to="/wedding-cost-alberta" className="hover:text-secondary transition-colors">
+                  Wedding Costs in Alberta
+                </Link>
+              </li>
+              <li>
+                <Link to="/wedding-catering-lac-ste-anne-county" className="hover:text-secondary transition-colors">
+                  Wedding Catering
+                </Link>
+              </li>
+              <li>
+                <Link to="/what-to-bring-camping-wedding" className="hover:text-secondary transition-colors">
+                  What to Bring to a Camping Wedding
+                </Link>
               </li>
             </ul>
           </div>
