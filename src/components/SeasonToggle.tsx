@@ -9,6 +9,7 @@ interface SeasonToggleProps {
 
 const SeasonToggle = ({ value, onChange, className }: SeasonToggleProps) => (
   <div className={cn("flex flex-col items-center gap-3 text-center", className)}>
+    {SEASONS.length > 1 && (
     <div role="radiogroup" aria-label="Wedding season" className="inline-flex rounded-full border border-secondary/40 bg-card p-1 shadow-soft">
       {SEASONS.map((season) => (
         <button
@@ -26,6 +27,7 @@ const SeasonToggle = ({ value, onChange, className }: SeasonToggleProps) => (
         </button>
       ))}
     </div>
+    )}
     <p className="text-sm text-secondary font-medium" aria-live="polite">
       {seasonNote(value)}
     </p>

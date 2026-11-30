@@ -47,7 +47,7 @@ const OrganizationSchema = () => {
       "@type": "OfferCatalog",
       name: "Wedding Packages",
       itemListElement: content.packages.packages.flatMap((pkg) =>
-        [["2027", pkg.price], ["2028", pkg.price2028]].map(([year, price]) => ({
+        [["2027", pkg.price]].map(([year, price]) => ({
           "@type": "Offer",
           price: price.replace(/,/g, ""),
           priceCurrency: "CAD",

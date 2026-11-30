@@ -77,7 +77,7 @@ const Packages = () => {
     name: "Rustic Retreat Wedding Packages",
     url: "https://www.rusticretreatalberta.ca/packages",
     itemListElement: content.packages.packages.flatMap((pkg) =>
-      [["2027", pkg.price], ["2028", pkg.price2028]].map(([year, price]) => ({
+      [["2027", pkg.price]].map(([year, price]) => ({
         "@type": "Offer",
         name: `${pkg.name} (${year} season)`,
         description: `${pkg.description} ${year} season; GST extra.`,
@@ -92,7 +92,7 @@ const Packages = () => {
     <>
       <SEO
         title="Wedding Venue Packages & Pricing"
-        description="Wedding packages near Edmonton: 2027 three-day $6,500 / five-day $7,500; 2028 three-day $7,500 / five-day $8,500 CAD, plus GST. Exclusive use of 65 acres."
+        description="Wedding packages near Edmonton: 2027 three-day $6,500 / five-day $7,500 CAD, plus GST. Exclusive use of 65 acres."
         path="/packages"
         image={loveMarqueeArch}
         keywords={["wedding packages edmonton", "weekend wedding pricing alberta", "multi-day wedding cost", "all-inclusive wedding venue edmonton", "wedding venue pricing alberta", "3 day wedding package", "5 day wedding package"]}
@@ -123,7 +123,7 @@ const Packages = () => {
           <div className="relative z-10 container mx-auto px-4 sm:px-6 text-center text-primary-foreground">
             <h1 className="display-xl font-serif leading-tight mb-5 sm:mb-6 animate-fade-in-up [text-shadow:_0_2px_18px_rgba(0,0,0,0.45)]">
               <span className="block">Packages and Pricing</span>
-              <span className="block italic text-enchanted">for 2027 and 2028</span>
+              <span className="block italic text-enchanted">for 2027</span>
             </h1>
             <Flourish className="text-primary-foreground/70 mb-6 animate-fade-in-up" size="md" />
             <p className="text-base sm:text-lg md:text-xl mb-6 sm:mb-8 max-w-3xl mx-auto animate-fade-in-up text-primary-foreground/90">
@@ -142,7 +142,7 @@ const Packages = () => {
               </p>
 
               <p className="mb-6">
-                Both packages book the entire property for weddings of 60 to 80 guests, so you never share it with another wedding. The 3-day weekend runs Friday to Sunday. The 5-day experience runs Thursday to Monday, and it's our most popular.
+                Both packages book the entire property for weddings of 60 to 80 guests, so you never share it with another wedding. The 3-day weekend runs Friday to Sunday. The 5-day experience runs Thursday to Monday or Friday to Tuesday, and it's our most popular.
               </p>
 
               <div className="grid md:grid-cols-2 gap-5 md:gap-6 items-center my-8">
@@ -628,7 +628,6 @@ const Packages = () => {
                       ))}
                     </ul>
                     <p className="font-bold text-lg">2027: {content.packages.pricingComparison.rusticRetreat.priceRange}</p>
-                    <p className="font-bold text-lg">2028: {content.packages.pricingComparison.rusticRetreat.priceRange2028}</p>
                     <p className="text-sm mt-2">Depending on the package, with everything in one place</p>
                   </CardContent>
                 </Card>

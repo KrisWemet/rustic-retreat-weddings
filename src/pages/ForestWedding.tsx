@@ -19,7 +19,7 @@ const packages = content.packages.packages;
 const threeDay = packages.find((pkg) => pkg.shortName === "3-Day") ?? packages[packages.length - 1];
 const fiveDay = packages.find((pkg) => pkg.shortName === "5-Day") ?? packages[0];
 
-// e.g. "$X for 2027 or $Y for 2028", built from site-content.json so prices never drift.
+// e.g. "$X for 2027", built from site-content.json so prices never drift.
 const priceLine = (pkg: (typeof packages)[number]) =>
   SEASONS.map((season) => `$${priceFor(pkg, season)} for ${season}`).join(" or ");
 
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     question: "How much does a forest wedding at Rustic Retreat cost?",
-    answer: `The 3-day weekend (Friday to Sunday) is ${priceLine(threeDay)}. The 5-day experience (Thursday to Monday), our most popular, is ${priceLine(fiveDay)}. Prices are in CAD and GST is extra. Every package includes exclusive use of the whole property, the newlywed cabin, overnight camping for up to 60 guests, the décor collection, a dance floor and sound system, and firewood for the weekend. There are no mandatory vendors and no catering minimums.`,
+    answer: `The 3-day weekend (Friday to Sunday) is ${priceLine(threeDay)}. The 5-day experience (Thursday to Monday, or Friday to Tuesday), our most popular, is ${priceLine(fiveDay)}. Prices are in CAD and GST is extra. Every package includes exclusive use of the whole property, the newlywed cabin, overnight camping for up to 60 guests, the décor collection, a dance floor and sound system, and firewood for the weekend. There are no mandatory vendors and no catering minimums.`,
   },
   {
     question: "How many guests can a forest wedding here hold?",
