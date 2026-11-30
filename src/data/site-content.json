@@ -33,7 +33,7 @@
   },
   "packages": {
     "seasons": {
-      "2027": { "weekendsLeft": 4, "months": "June to September" }
+      "2027": { "weekendsLeft": 2, "months": "June to September" }
     },
     "packages": [
       {
