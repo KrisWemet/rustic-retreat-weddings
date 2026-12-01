@@ -28,6 +28,18 @@ const SUFFIX = " | Rustic Retreat Weddings";
 //   /real-weddings/:slug   dynamic
 const SKIP = new Set(["", "/real-weddings"]);
 
+/**
+ * Replace one attribute value on the first tag starting with `tagStart`.
+ * Only the value changes, so other attributes (data-rh="true", which lets
+ * react-helmet-async replace the tag instead of adding a duplicate) survive.
+ * A replacement function keeps "$" in descriptions ("$6,500") literal.
+ */
+function setAttr(html, tagStart, attr, value) {
+  const re = new RegExp(`(${tagStart}[^>]*?\\s${attr}=")[^"]*(")`);
+  if (!re.test(html)) throw new Error(`prerender-routes: ${tagStart} ${attr} not found in index.html`);
+  return html.replace(re, (_, before, after) => `${before}${value}${after}`);
+}
+
 const esc = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -75,15 +87,13 @@ for (const r of routes) {
   const t = esc(fullTitle);
   const d = esc(r.description);
 
-  let html = shell
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`)
-    .replace(/<meta name="description"[\s\S]*?\/>/, `<meta name="description" content="${d}" />`)
-    .replace(/<link rel="canonical"[\s\S]*?\/>/, `<link rel="canonical" href="${url}" />`)
-    .replace(/<meta property="og:title"[\s\S]*?\/>/, `<meta property="og:title" content="${t}" />`)
-    .replace(/<meta property="og:description"[\s\S]*?\/>/, `<meta property="og:description" content="${d}" />`)
-    .replace(/<meta property="og:url"[\s\S]*?\/>/, `<meta property="og:url" content="${url}" />`)
-    .replace(/<meta name="twitter:title"[\s\S]*?\/>/, `<meta name="twitter:title" content="${t}" />`)
-    .replace(/<meta name="twitter:description"[\s\S]*?\/>/, `<meta name="twitter:description" content="${d}" />`);
+  let html = setAttr(shell.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${t}</title>`), '<meta name="description"', "content", d);
+  html = setAttr(html, '<link rel="canonical"', "href", url);
+  html = setAttr(html, '<meta property="og:title"', "content", t);
+  html = setAttr(html, '<meta property="og:description"', "content", d);
+  html = setAttr(html, '<meta property="og:url"', "content", url);
+  html = setAttr(html, '<meta name="twitter:title"', "content", t);
+  html = setAttr(html, '<meta name="twitter:description"', "content", d);
 
   const body = snapshotBody(r.path);
   if (body) {
@@ -103,7 +113,7 @@ for (const r of routes) {
 // Google reports as "Soft 404". The React app still boots and shows NotFound.
 const notFoundTitle = `Page Not Found${SUFFIX}`;
 const notFound = shell
-  .replace(/<title>[\s\S]*?<\/title>/, `<title>${notFoundTitle}</title>\n  <meta name="robots" content="noindex" />`)
+  .replace(/<title>[\s\S]*?<\/title>/, `<title>${notFoundTitle}</title>\n  <meta name="robots" data-rh="true" content="noindex" />`)
   .replace(/\s*<link rel="canonical"[\s\S]*?\/>/, "")
   .replace(/\s*<meta property="og:url"[\s\S]*?\/>/, "")
   .replace(
