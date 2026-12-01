@@ -94,7 +94,19 @@
       "destination": "/privacy/index.html"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/real-weddings",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/real-weddings/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/booking-2026",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/booking-2027",
       "destination": "/index.html"
     }
   ],

@@ -97,6 +97,25 @@ for (const r of routes) {
   console.log(`  ${r.path.padEnd(28)} -> dist${r.path}/index.html${body ? "  (+noscript)" : ""}`);
 }
 
+// dist/404.html: Vercel serves it with a real 404 status for any URL that is
+// not a file, a prerendered route or one of the SPA-only rewrites in
+// vercel.json. Before this, unknown URLs got the homepage with a 200, which
+// Google reports as "Soft 404". The React app still boots and shows NotFound.
+const notFoundTitle = `Page Not Found${SUFFIX}`;
+const notFound = shell
+  .replace(/<title>[\s\S]*?<\/title>/, `<title>${notFoundTitle}</title>\n  <meta name="robots" content="noindex" />`)
+  .replace(/\s*<link rel="canonical"[\s\S]*?\/>/, "")
+  .replace(/\s*<meta property="og:url"[\s\S]*?\/>/, "")
+  .replace(
+    /<noscript>[\s\S]*?<\/noscript>/,
+    `<noscript>
+    <h1>Page not found</h1>
+    <p>This page doesn't exist. Try the <a href="/">Rustic Retreat Weddings home page</a>, <a href="/packages">packages and pricing</a>, <a href="/faqs">FAQs</a> or <a href="/contact">contact us</a>.</p>
+  </noscript>`
+  );
+fs.writeFileSync(path.join(DIST, "404.html"), notFound);
+console.log("  (not found)                  -> dist/404.html");
+
 console.log(`prerender-routes: wrote ${written} route files`);
 if (written === 0) {
   console.error("prerender-routes: no routes written - refusing to pass silently");
