@@ -19,6 +19,7 @@ const RealWeddings = () => {
         title="Real Wedding Stories"
         description="Read stories from real couples who celebrated at Rustic Retreat. Discover how multi-day wedding weekends created unforgettable memories for families and friends."
         path="/real-weddings"
+        noindex={true}
         image={heroImage}
       />
       <div className="min-h-screen">

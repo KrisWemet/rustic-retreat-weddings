@@ -97,7 +97,7 @@ const Navigation = () => {
 
             {/* Logo */}
             <Link to="/" onClick={() => handleLinkClick("/")} className="text-primary">
-              <h1
+              <div
                 className={cn(
                   "font-serif italic transition-all duration-300",
                   isScrolled ? "text-lg md:text-xl" : "text-xl md:text-2xl"
@@ -112,7 +112,7 @@ const Navigation = () => {
                   />
                   <span>Rustic Retreat</span>
                 </div>
-              </h1>
+              </div>
             </Link>
 
             {/* Desktop Navigation */}
@@ -222,12 +222,12 @@ const Navigation = () => {
         {/* Menu Header */}
         <div className="flex items-center justify-between p-4 border-b border-border">
           <Link to="/" onClick={() => handleLinkClick("/")} className="text-primary">
-            <h2 className="font-serif italic text-xl">
+            <div className="font-serif italic text-xl">
               <div className="logo inline-flex items-center gap-2" style={{ color: "var(--brandText)" }}>
                 <BrandMark className="brand-mark shrink-0 h-8 md:h-10" />
                 <span>Rustic Retreat</span>
               </div>
-            </h2>
+            </div>
           </Link>
           <button
             onClick={() => setIsMenuOpen(false)}

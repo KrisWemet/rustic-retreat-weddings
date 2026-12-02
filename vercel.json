@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/enchanted-wedding",
@@ -94,7 +95,19 @@
       "destination": "/privacy/index.html"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/real-weddings",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/real-weddings/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/booking-2026",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/booking-2027",
       "destination": "/index.html"
     }
   ],
@@ -105,6 +118,24 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/real-weddings",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/real-weddings/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     },

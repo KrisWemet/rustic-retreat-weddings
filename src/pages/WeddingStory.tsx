@@ -47,6 +47,7 @@ const WeddingStory = () => {
         title={`${story.coupleNames} Wedding Story`}
         description={story.excerpt}
         path={`/real-weddings/${story.slug}`}
+        noindex={true}
         image={story.heroImage}
       />
       <div className="min-h-screen">

@@ -9,6 +9,7 @@ import PageHero from "@/components/PageHero";
 import PageTransition from "@/components/PageTransition";
 import ScrollReveal from "@/components/ScrollReveal";
 import SEO from "@/components/SEO";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import faqHeroImage from "@/assets/gallery/faq-hero-6618.webp";
 import { FAQS, FAQS_LAST_UPDATED } from "@/content/faqs";
 
@@ -45,6 +46,7 @@ const FAQs = () => {
         image={faqHeroImage}
         modifiedTime={FAQS_LAST_UPDATED}
       />
+      <BreadcrumbSchema />
       <Helmet>
         <script type="application/ld+json">
           {JSON.stringify(faqSchema)}

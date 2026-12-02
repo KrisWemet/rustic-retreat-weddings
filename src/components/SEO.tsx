@@ -24,7 +24,8 @@ const SEO = ({
   modifiedTime,
   noindex = false,
 }: SEOProps) => {
-  const canonicalUrl = `${BASE_URL}${path}`;
+  // The homepage canonical keeps its trailing slash, matching index.html and sitemap.xml.
+  const canonicalUrl = path ? `${BASE_URL}${path}` : `${BASE_URL}/`;
   const fullTitle = path === "" ? title : `${title} | Rustic Retreat Weddings`;
   const resolvedImage = image.startsWith("http")
     ? image
